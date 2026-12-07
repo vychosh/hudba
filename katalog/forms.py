@@ -1,5 +1,6 @@
 from django import forms
 from .models import Hudebnik, Pisen
+from django.utils import timezone
 
 
 class HudebnikForm(forms.ModelForm):
@@ -7,6 +8,16 @@ class HudebnikForm(forms.ModelForm):
   class Meta:
     model = Hudebnik
     fields = ['jmeno', 'zanr', 'rok_zalozeni', 'popis']
+
+  def clean_rok_zalozeni(self):
+    rok_zalozeni = self.cleaned_data.get('rok_zalozeni')
+    
+
+    if rok_zalozeni is not None and rok_zalozeni < 0:
+      raise forms.ValidationError('Rok začátku kariéry nesmí být záporný.')
+    if rok_zalozeni is not None and rok_zalozeni > timezone.now().year:
+      raise forms.ValidationError('Rok začátku kariéry nesmí být v budoucnosti.')
+    return rok_zalozeni
 
 
 class PisenForm(forms.ModelForm):
@@ -23,7 +34,6 @@ class PisenForm(forms.ModelForm):
 
   def clean_rok_vydani(self):
     rok_vydani = self.cleaned_data.get('rok_vydani')
-    from django.utils import timezone
 
     if rok_vydani and rok_vydani > timezone.now().year:
       raise forms.ValidationError('Rok vydání nesmí být v budoucnosti.')
