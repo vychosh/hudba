@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Evidence hudebníků a písní</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; background-color: #f9f9f9; color: #333; }
+        header { margin-bottom: 30px; border-bottom: 2px solid #ccc; padding-bottom: 10px; }
+        nav a { font-weight: bold; text-decoration: none; color: #0066cc; }
+        .seznam-pk7 { list-style-type: disc; padding-left: 20px; }
+        .errorlist { color: red; list-style-type: none; padding: 0; }
+        .btn { display: inline-block; padding: 6px 12px; background: #0066cc; color: white; text-decoration: none; border-radius: 4px; margin-top: 10px; }
+        .btn-danger { background: #cc0000; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{% url 'hudebnik_seznam' %}">🎸 Evidence Hudebníků</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>

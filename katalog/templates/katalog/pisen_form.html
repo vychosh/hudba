@@ -1,0 +1,13 @@
+{% extends 'katalog/base.html' %}
+
+{% block content %}
+<h1>{% if pisen %}Upravit píseň{% else %}Nová píseň — {{ hudebnik.jmeno }}{% endif %}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Uložit</button>
+</form>
+
+<p><a href="{% url 'hudebnik_detail' hudebnik.pk %}">Zpět na hudebníka</a></p>
+{% endblock %}

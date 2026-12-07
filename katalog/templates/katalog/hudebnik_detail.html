@@ -1,0 +1,33 @@
+{% extends 'katalog/base.html' %}
+
+{% block content %}
+
+<h1>{{ hudebnik.jmeno }}</h1>
+
+<p>Žánr: {{ hudebnik.zanr }}</p>
+
+<p>Počet písní: {{ hudebnik.pocet_pisni }}</p>
+
+<a href="{% url 'hudebnik_seznam' %}">
+    Zpět na seznam interpretů
+</a>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
